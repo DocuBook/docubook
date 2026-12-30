@@ -43,11 +43,11 @@ Leave out `askAi` for search only. Use a **search-only** API key, never the Admi
 | `translations` | object | DocSearch modal translations. |
 | `relativeUrls` | boolean | Default `true`: open results on the current origin rather than the crawled one. |
 
-Full guide, including the crawler configuration: [Algolia search](https://docs.docubook.pro/docs/getting-started/search/algolia).
+Full guide, including the crawler configuration: [Algolia search](https://docubook.wildan.dev/docs/getting-started/search/algolia).
 
 ## How it works
 
-The plugin declares a search provider on docs pages (see [Search providers](https://docs.docubook.pro/docs/getting-started/plugins#search-providers)) and copies its browser build into Flame's bundle directory (`assets/docsearch/`). Flame keeps rendering the search bar and buttons and imports `docsearch/client.js` on first use. That module mounts `@docsearch/js/docsearch` (the keyword-only entry) and `@docsearch/sidepanel-js`, each loaded when first opened, with DocSearch's own buttons and shortcuts turned off.
+The plugin declares a search provider on docs pages (see [Search providers](https://docubook.wildan.dev/docs/getting-started/plugins#search-providers)) and copies its browser build into Flame's bundle directory (`assets/docsearch/`). Flame keeps rendering the search bar and buttons and imports `docsearch/client.js` on first use. That module mounts `@docsearch/js/docsearch` (the keyword-only entry) and `@docsearch/sidepanel-js`, each loaded when first opened, with DocSearch's own buttons and shortcuts turned off.
 
 Requires `@docubook/flame` with search provider support (`DevServerContext.assetsPath`).
 

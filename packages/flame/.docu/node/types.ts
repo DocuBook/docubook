@@ -18,7 +18,7 @@ export interface DocuRoute {
 export interface DocuMeta {
   title: string;
   description: string;
-  /** Origin + deployment root, e.g. `https://docubook.pro` or `https://user.github.io`. */
+  /** Origin + deployment root, e.g. `https://docubook.wildan.dev` or `https://user.github.io`. */
   baseURL: string;
   /**
    * URL prefix the docs site is served under, e.g. "/docs" (default) or

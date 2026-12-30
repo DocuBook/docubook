@@ -16,7 +16,7 @@
         "description": { "type": "string", "description": "Site description" },
         "baseURL": {
           "type": "string",
-          "description": "Origin plus deployment root of the site, e.g. 'https://docubook.pro' or for a GitHub Pages project site 'https://user.github.io/repo'. Its pathname is the prefix the host serves the built dist under, so root-absolute requests (search index, 404 assets) are built from it. Do not repeat the docs prefix from basePath here."
+          "description": "Origin plus deployment root of the site, e.g. 'https://docubook.wildan.dev' or for a GitHub Pages project site 'https://user.github.io/repo'. Its pathname is the prefix the host serves the built dist under, so root-absolute requests (search index, 404 assets) are built from it. Do not repeat the docs prefix from basePath here."
         },
         "basePath": {
           "type": "string",

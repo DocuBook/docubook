@@ -1,6 +1,6 @@
 # @docubook/markdown
 
-Portable MDX components and the component registry for [DocuBook](https://docubook.pro/). Components are authored as markdown directives, not JSX — the registry maps directive names to React components and is consumed by the Flame build (or any MDX renderer that accepts a components map).
+Portable MDX components and the component registry for [DocuBook](https://docubook.wildan.dev/). Components are authored as markdown directives, not JSX — the registry maps directive names to React components and is consumed by the Flame build (or any MDX renderer that accepts a components map).
 
 ## Installation
 

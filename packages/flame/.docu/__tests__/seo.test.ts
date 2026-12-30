@@ -6,7 +6,7 @@ const BASE_CONFIG: DocuConfig = {
   meta: {
     title: "Flame - Docs Framework",
     description: "A blazing-fast docs framework",
-    baseURL: "https://docubook.pro",
+    baseURL: "https://docubook.wildan.dev",
     favicon: "/favicon.ico",
   },
   navbar: { logoText: "DocuBook", menu: [] },
@@ -23,18 +23,18 @@ describe("buildSeoMeta", () => {
         { title: "Installation" },
         "getting-started/installation"
       );
-      expect(result.url).toBe("https://docubook.pro/docs/getting-started/installation");
+      expect(result.url).toBe("https://docubook.wildan.dev/docs/getting-started/installation");
     });
 
     it("returns the deployment root for the landing page", () => {
       const result = buildSeoMeta(BASE_CONFIG, {}, "", "landing");
-      expect(result.url).toBe("https://docubook.pro/");
+      expect(result.url).toBe("https://docubook.wildan.dev/");
     });
 
     it("returns the docs prefix for the docs index, not the landing page", () => {
-      expect(buildSeoMeta(BASE_CONFIG, {}, "").url).toBe("https://docubook.pro/docs/");
+      expect(buildSeoMeta(BASE_CONFIG, {}, "").url).toBe("https://docubook.wildan.dev/docs/");
       const handbook = { ...BASE_CONFIG, meta: { ...BASE_CONFIG.meta, basePath: "/handbook/v2" } };
-      expect(buildSeoMeta(handbook, {}, "").url).toBe("https://docubook.pro/handbook/v2/");
+      expect(buildSeoMeta(handbook, {}, "").url).toBe("https://docubook.wildan.dev/handbook/v2/");
       const project = {
         ...BASE_CONFIG,
         meta: { ...BASE_CONFIG.meta, baseURL: "https://acme.github.io/repo/" },
@@ -45,9 +45,9 @@ describe("buildSeoMeta", () => {
 
     it("gives the docs index the root at a root deployment, where the two coincide", () => {
       const root = { ...BASE_CONFIG, meta: { ...BASE_CONFIG.meta, basePath: "" } };
-      expect(buildSeoMeta(root, {}, "").url).toBe("https://docubook.pro/");
+      expect(buildSeoMeta(root, {}, "").url).toBe("https://docubook.wildan.dev/");
       expect(buildSeoMeta(root, {}, "guide/routing").url).toBe(
-        "https://docubook.pro/guide/routing"
+        "https://docubook.wildan.dev/guide/routing"
       );
     });
 
@@ -78,12 +78,12 @@ describe("buildSeoMeta", () => {
         { title: "Test", image: "/images/custom-og.png" },
         "test"
       );
-      expect(result.image).toBe("https://docubook.pro/images/custom-og.png");
+      expect(result.image).toBe("https://docubook.wildan.dev/images/custom-og.png");
     });
 
     it("resolves relative image against baseURL/docs/", () => {
       const result = buildSeoMeta(BASE_CONFIG, { title: "Test", image: "custom-og.png" }, "test");
-      expect(result.image).toBe("https://docubook.pro/docs/custom-og.png");
+      expect(result.image).toBe("https://docubook.wildan.dev/docs/custom-og.png");
     });
   });
 
@@ -98,17 +98,17 @@ describe("buildSeoMeta", () => {
 
     it("falls back to config.meta.ogImage when frontmatter has no image", () => {
       const result = buildSeoMeta(CONFIG_WITH_OG, {}, "test");
-      expect(result.image).toBe("https://docubook.pro/docs/assets/images/og.png");
+      expect(result.image).toBe("https://docubook.wildan.dev/docs/assets/images/og.png");
     });
 
     it("frontmatter.image overrides config.meta.ogImage", () => {
       const result = buildSeoMeta(CONFIG_WITH_OG, { image: "/custom.png" }, "test");
-      expect(result.image).toBe("https://docubook.pro/custom.png");
+      expect(result.image).toBe("https://docubook.wildan.dev/custom.png");
     });
 
     it("uses config.meta.ogImage for landing page (empty slug)", () => {
       const result = buildSeoMeta(CONFIG_WITH_OG, {}, "", "landing");
-      expect(result.image).toBe("https://docubook.pro/docs/assets/images/og.png");
+      expect(result.image).toBe("https://docubook.wildan.dev/docs/assets/images/og.png");
     });
   });
 
@@ -125,10 +125,10 @@ describe("buildSeoMeta", () => {
     it("handles baseURL with trailing slash", () => {
       const config = {
         ...BASE_CONFIG,
-        meta: { ...BASE_CONFIG.meta, baseURL: "https://docubook.pro/" },
+        meta: { ...BASE_CONFIG.meta, baseURL: "https://docubook.wildan.dev/" },
       };
       const result = buildSeoMeta(config, {}, "getting-started/intro");
-      expect(result.url).toBe("https://docubook.pro/docs/getting-started/intro");
+      expect(result.url).toBe("https://docubook.wildan.dev/docs/getting-started/intro");
     });
 
     it("falls back to config.meta.ogImage on empty frontmatter", () => {
@@ -137,9 +137,9 @@ describe("buildSeoMeta", () => {
         meta: { ...BASE_CONFIG.meta, ogImage: "/docs/assets/images/og.png" },
       };
       const result = buildSeoMeta(config, {}, "", "landing");
-      expect(result.url).toBe("https://docubook.pro/");
+      expect(result.url).toBe("https://docubook.wildan.dev/");
       expect(result.siteName).toBe("Flame - Docs Framework");
-      expect(result.image).toBe("https://docubook.pro/docs/assets/images/og.png");
+      expect(result.image).toBe("https://docubook.wildan.dev/docs/assets/images/og.png");
     });
 
     it("ignores non-string image values in frontmatter", () => {

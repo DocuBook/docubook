@@ -203,9 +203,9 @@ describe("htmlShell — basePath", () => {
 
 describe("buildSeoMeta — basePath", () => {
   it("prefixes canonical urls with the configured prefix", () => {
-    const config = makeConfig({ baseURL: "https://docubook.pro" });
+    const config = makeConfig({ baseURL: "https://docubook.wildan.dev" });
     expect(buildSeoMeta(config, {}, "getting-started/overview").url).toBe(
-      "https://docubook.pro/docs/getting-started/overview"
+      "https://docubook.wildan.dev/docs/getting-started/overview"
     );
   });
 
@@ -493,10 +493,10 @@ describe("buildSeoMeta — og:image rebasing", () => {
 
 describe("backward compatibility", () => {
   it("config without basePath reproduces the /docs defaults", () => {
-    const config = makeConfig({ baseURL: "https://docubook.pro" });
+    const config = makeConfig({ baseURL: "https://docubook.wildan.dev" });
     expect(resolveBasePath(config)).toBe("/docs");
     expect(docsOutDir(".docu/dist", resolveBasePath(config))).toBe(".docu/dist/docs");
-    expect(buildSeoMeta(config, {}, "intro").url).toBe("https://docubook.pro/docs/intro");
+    expect(buildSeoMeta(config, {}, "intro").url).toBe("https://docubook.wildan.dev/docs/intro");
     expect(buildNginxConf(resolveBasePath(config))).toContain("location /docs/assets/");
   });
 
@@ -532,7 +532,7 @@ describe("docsDepth — relative climb to the dist root", () => {
 
 describe("resolveDeployPath — host-contributed deployment root", () => {
   it("is empty for an origin root", () => {
-    expect(resolveDeployPath(makeConfig({ baseURL: "https://docubook.pro" }))).toBe("");
+    expect(resolveDeployPath(makeConfig({ baseURL: "https://docubook.wildan.dev" }))).toBe("");
     expect(resolveDeployPath(makeConfig({ baseURL: "http://localhost:3000" }))).toBe("");
   });
 

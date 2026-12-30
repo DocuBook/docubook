@@ -25,7 +25,7 @@ export interface Site {
   prefix: string;
   /** `meta.baseURL` without a trailing slash, `""` when unset. */
   baseURL: string;
-  /** Host and deployment path shown on the card, e.g. `docubook.pro`. */
+  /** Host and deployment path shown on the card, e.g. `docubook.wildan.dev`. */
   domain: string | undefined;
   /** Name in the card's top row. */
   siteName: string;
