@@ -279,9 +279,9 @@ describe("htmlShell", () => {
     const SEO_OPTS = {
       ...MINIMAL_OPTS,
       seo: {
-        url: "https://docubook.pro/docs/test",
+        url: "https://docubook.wildan.dev/docs/test",
         siteName: "Flame Docs",
-        image: "https://docubook.pro/og.png",
+        image: "https://docubook.wildan.dev/og.png",
       },
     };
 
@@ -300,7 +300,7 @@ describe("htmlShell", () => {
     it("renders og:url from seo.url", () => {
       const html = htmlShell(SEO_OPTS);
       expect(html).toContain('property="og:url"');
-      expect(html).toContain('content="https://docubook.pro/docs/test"');
+      expect(html).toContain('content="https://docubook.wildan.dev/docs/test"');
     });
 
     it("renders og:type as website", () => {
@@ -318,7 +318,7 @@ describe("htmlShell", () => {
     it("renders og:image when seo.image is set", () => {
       const html = htmlShell(SEO_OPTS);
       expect(html).toContain('property="og:image"');
-      expect(html).toContain('content="https://docubook.pro/og.png"');
+      expect(html).toContain('content="https://docubook.wildan.dev/og.png"');
     });
 
     it("renders twitter:card as summary_large_image", () => {
@@ -330,14 +330,14 @@ describe("htmlShell", () => {
     it("renders canonical link", () => {
       const html = htmlShell(SEO_OPTS);
       expect(html).toContain('<link rel="canonical"');
-      expect(html).toContain('href="https://docubook.pro/docs/test"');
+      expect(html).toContain('href="https://docubook.wildan.dev/docs/test"');
     });
 
     it("omits og:image when seo has no image", () => {
       const html = htmlShell({
         ...MINIMAL_OPTS,
         seo: {
-          url: "https://docubook.pro/docs/test",
+          url: "https://docubook.wildan.dev/docs/test",
           siteName: "Flame Docs",
         },
       });

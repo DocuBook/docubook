@@ -36,7 +36,7 @@ With [`cleanUrls`](https://vercel.com/docs/project-configuration/vercel-json#cle
 
 ### Monorepo with Turborepo
 
-When the application and the docs are separate workspaces, let the task runner build the docs workspace before the application and let the application's `build` script do the copy. This is the configuration that publishes docubook.pro, where the Astro app is the `@docubook/web` workspace in `pages/` and depends on the Flame workspace:
+When the application and the docs are separate workspaces, let the task runner build the docs workspace before the application and let the application's `build` script do the copy. This is the configuration that publishes docubook.wildan.dev, where the Astro app is the `@docubook/web` workspace in `pages/` and depends on the Flame workspace:
 
 ```json:vercel.json
 {

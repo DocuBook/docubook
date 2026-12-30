@@ -29,7 +29,7 @@ const LOGO = new TextEncoder().encode(
 
 const brand = (fontFamily: string, logo: Uint8Array | undefined): Brand => ({
   siteName: "DocuBook",
-  domain: "docubook.pro",
+  domain: "docubook.wildan.dev",
   logo,
   fontFamily,
   palette: {
@@ -120,6 +120,6 @@ describe("layout trees", () => {
     const json = JSON.stringify(bare);
     expect(json).not.toContain('"type":"image"');
     expect(json).not.toContain("›");
-    expect(json).not.toContain("docubook.pro");
+    expect(json).not.toContain("docubook.wildan.dev");
   });
 });

@@ -32,7 +32,7 @@
     "components",
     "mdx-components"
   ],
-  "homepage": "https://docubook.pro/",
+  "homepage": "https://docubook.wildan.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DocuBook/docubook"

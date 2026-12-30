@@ -63,7 +63,7 @@ describe("base path rules mirror flame", () => {
 
   it.each([
     undefined,
-    "https://docubook.pro/",
+    "https://docubook.wildan.dev/",
     "https://user.github.io/repo",
     "/repo/",
     "docs.example.com",
@@ -75,8 +75,8 @@ describe("base path rules mirror flame", () => {
 
 describe("card URLs match flame's og:image", () => {
   it.each([
-    ["default prefix", { baseURL: "https://docubook.pro/" }],
-    ["root deployment", { baseURL: "https://docubook.pro", basePath: "" }],
+    ["default prefix", { baseURL: "https://docubook.wildan.dev/" }],
+    ["root deployment", { baseURL: "https://docubook.wildan.dev", basePath: "" }],
     ["GitHub Pages project site", { baseURL: "https://user.github.io/repo", basePath: "/docs" }],
     ["custom prefix", { baseURL: "https://acme.dev", basePath: "/Guide" }],
   ])("%s", (_name, meta) => {
@@ -102,9 +102,9 @@ describe("resolveSite", () => {
 
   it("shows host and deployment path as the domain", () => {
     const opts = resolveOptions({});
-    expect(resolveSite(config({ baseURL: "https://docubook.pro/" }), opts, "/p").domain).toBe(
-      "docubook.pro"
-    );
+    expect(
+      resolveSite(config({ baseURL: "https://docubook.wildan.dev/" }), opts, "/p").domain
+    ).toBe("docubook.wildan.dev");
     expect(
       resolveSite(config({ baseURL: "https://user.github.io/repo/" }), opts, "/p").domain
     ).toBe("user.github.io/repo");

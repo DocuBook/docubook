@@ -42,7 +42,7 @@ deno task dev
 
 ## Documentation
 
-For the full documentation, visit **[www.docubook.pro](https://www.docubook.pro/)**
+For the full documentation, visit **[docubook.wildan.dev](https://docubook.wildan.dev/)**
 
 ---
 

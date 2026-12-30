@@ -40,7 +40,7 @@
     "mdx compile",
     "markdown utilities"
   ],
-  "homepage": "https://docubook.pro/",
+  "homepage": "https://docubook.wildan.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DocuBook/docubook.git"
