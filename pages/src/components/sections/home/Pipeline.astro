@@ -45,7 +45,7 @@ const stages = ["markdown", "compile", "html", "publish"];
       <div class="tags">
         {stages.map((label, i) => (
           <div class:list={["tag", i % 2 ? "tag-r" : "tag-l"]} style={`--i:${i}`}>
-            <span class="relative font-mono text-[11px] font-medium uppercase">
+            <span class="relative block font-mono text-[11px] font-medium uppercase">
               <span class="block rounded border border-rule bg-[#fffefa] px-2 py-1.5 text-muted">{label}</span>
               <span class="tag-on absolute inset-0 rounded border border-ink bg-ink px-2 py-1.5 text-white">{label}</span>
             </span>
